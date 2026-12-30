@@ -52,6 +52,7 @@ function initializeGame() {
         const button = document.createElement('button');
         button.innerText = letter;
         button.addEventListener('click', function () {
+            button.disabled = true; // one guess per letter
             handleGuess(letter);
         });
         lettersContainer.appendChild(button);
@@ -110,7 +111,6 @@ function checkWinOrLose() {
     else if (wrongGuesses >= maxWrongGuesses) {
         const messageContainer = document.querySelector('.message');
         messageContainer.innerHTML = `You lose! The word was " ${wordToGuess}".`;
-        meltingSnowmanContainer.innerHTML = `<img src="gameover.png" alt="gameover" width="250px">`;
         const letterButtons = document.querySelectorAll('.letters button');
         letterButtons.forEach(button => {
             button.disabled = true;
